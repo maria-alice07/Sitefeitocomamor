@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Feito com Amor — brownies, trufas, bolos, docinhos, salgados e kits para sua comemoração.">
+  <title>Feito com Amor | Doces e Delícias</title>
+  <style>
+    :root {
+      --pink: #f34db4;
+      --pink-dark: #dc329b;
+      --pink-soft: #ffe0f2;
+      --pink-pale: #fff3fa;
+      --ink: #29232a;
+      --muted: #6d626b;
+      --slate: #35434b;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(107, 40, 83, .12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--pink-pale);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,243,250,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(243,77,180,.16);
+    }
+    .nav {
+      max-width: 1160px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border-radius: 50% 50% 45% 45%; background: var(--pink); color: white;
+      font-size: 1.35rem; box-shadow: 0 5px 14px #f34db455;
+    }
+    .brand span:last-child { letter-spacing: -.5px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: .92rem; font-weight: 700; color: #574c55; }
+    .nav-links a:hover { color: var(--pink-dark); }
+    .hero {
+      overflow: hidden; position: relative;
+      background: radial-gradient(circle at 85% 20%, #ff9bd8 0, transparent 30%),
+                  linear-gradient(135deg, #ffd5ed, #ffedf7 65%, #ffd7ed);
+    }
+    .hero-inner {
+      max-width: 1160px; margin: auto; padding: 78px 22px 82px;
+      display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 42px;
+    }
+    .eyebrow {
+      display: inline-block; padding: 7px 15px; border-radius: 99px;
+      color: #8e2368; background: #fff8fc; font-size: .82rem; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 18px 0 16px; font-family: Georgia, serif;
+      font-size: clamp(3.2rem, 7vw, 5.8rem); line-height: .98; letter-spacing: -3px;
+    }
+    h1 em { color: var(--pink-dark); font-style: normal; }
+    .hero-copy { max-width: 570px; color: #5f4b59; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 99px; padding: 13px 22px; font-weight: 800;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-primary { color: white; background: var(--pink-dark); }
+    .btn-light { background: white; color: var(--slate); }
+    .hero-art { position: relative; min-height: 330px; display: grid; place-items: center; }
+    .hero-circle {
+      width: min(360px, 78vw); aspect-ratio: 1; border-radius: 50%;
+      background: var(--pink); padding: 13px; transform: rotate(5deg);
+      box-shadow: 0 24px 55px #c53d9250;
+    }
+    .hero-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .sticker {
+      position: absolute; right: 0; bottom: 12px; background: var(--slate); color: white;
+      padding: 13px 20px; border-radius: 18px; font-family: Georgia, serif;
+      font-weight: bold; transform: rotate(-5deg); box-shadow: var(--shadow);
+    }
+    .floating-heart { position: absolute; color: var(--pink-dark); font-size: 2.4rem; }
+    .heart-one { top: 6px; left: 4%; transform: rotate(-14deg); }
+    .heart-two { right: 3%; top: 14%; transform: rotate(12deg); }
+    section { padding: 72px 22px; }
+    .container { max-width: 1160px; margin: auto; }
+    .section-heading { text-align: center; margin: 0 auto 35px; max-width: 650px; }
+    .section-heading .eyebrow { background: var(--pink-soft); }
+    h2 { font: 700 clamp(2rem, 4vw, 3rem)/1.1 Georgia, serif; margin: 13px 0; }
+    .section-heading p { color: var(--muted); margin-bottom: 0; }
+    .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .category {
+      background: white; border-radius: var(--radius); padding: 25px;
+      box-shadow: var(--shadow); border: 1px solid #f8d5e9;
+    }
+    .category-icon {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 17px; background: var(--pink-soft); font-size: 1.6rem; margin-bottom: 15px;
+    }
+    .category h3 { font: 700 1.35rem Georgia, serif; margin-bottom: 8px; }
+    .category p { color: var(--muted); margin: 0; font-size: .96rem; }
+    .menu-section { background: #ffe3f3; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .product {
+      background: white; overflow: hidden; border-radius: var(--radius);
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .product img { width: 100%; height: 230px; object-fit: cover; background: #fbd5e9; }
+    .product-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+    .product h3 { font: 700 1.4rem Georgia, serif; margin-bottom: 8px; }
+    .product p { color: var(--muted); font-size: .94rem; margin-bottom: 15px; }
+    .price { color: var(--pink-dark); font-weight: 900; margin-top: auto; }
+    .price small { display: block; color: var(--muted); font-weight: 600; font-size: .82rem; }
+    .highlight {
+      background: var(--slate); color: white; border-radius: 28px; padding: 38px;
+      display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center;
+    }
+    .highlight h2 { margin-top: 0; }
+    .highlight p { color: #e5e9eb; margin-bottom: 0; }
+    .highlight .btn { white-space: nowrap; background: var(--pink); color: white; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .gallery-grid a { overflow: hidden; border-radius: 17px; box-shadow: var(--shadow); background: white; }
+    .gallery-grid img { display: block; width: 100%; height: 250px; object-fit: cover; transition: transform .3s; }
+    .gallery-grid a:hover img { transform: scale(1.04); }
+    .contact { background: linear-gradient(135deg, #f34db4, #df3ba5); color: white; }
+    .contact .section-heading p { color: #fff0f9; }
+    .contact-card {
+      max-width: 760px; margin: auto; background: white; color: var(--ink);
+      border-radius: 28px; padding: 34px; text-align: center; box-shadow: 0 20px 50px #84245f35;
+    }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+    .contact-links .btn-primary { background: var(--pink-dark); }
+    footer { background: #29363e; color: #e9e9e9; text-align: center; padding: 24px 18px; font-size: .9rem; }
+    footer strong { color: #ff9bd8; }
+    @media (max-width: 800px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; padding-top: 58px; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-art { min-height: 300px; }
+      .sticker { right: 7%; }
+      .categories, .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .highlight { grid-template-columns: 1fr; text-align: center; }
+      .highlight .btn { justify-self: center; }
+    }
+    @media (max-width: 560px) {
+      .nav { flex-direction: column; gap: 9px; }
+      .nav-links { justify-content: center; gap: 12px; font-size: .82rem; }
+      .hero-inner { padding-inline: 18px; }
+      section { padding: 56px 17px; }
+      .categories, .product-grid { grid-template-columns: 1fr; }
+      .product img { height: 260px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid img { height: 220px; }
+      .highlight, .contact-card { padding: 26px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio"><span>feito com amor</span></a>
+      <div class="nav-links">
+        <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a>
+        <a href="#kits">Kits festa</a><a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Doces momentos, feitos com amor</span>
+          <h1>Um toque de <em>amor</em> em cada pedaço.</h1>
+          <p class="hero-copy">Brownies, trufas, bolos, docinhos e salgados preparados para deixar seus dias e comemorações ainda mais especiais.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5588997095597" target="_blank" rel="noopener">Faça seu pedido</a>
+            <a class="btn btn-light" href="#cardapio">Conheça o cardápio</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <span class="floating-heart heart-one">♡</span><span class="floating-heart heart-two">♡</span>
+          <div class="hero-circle"><img src="assets/brownies.jpg" alt="Brownies recheados da Feito com Amor"></div>
+          <div class="sticker">Preparado com carinho ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Nosso carinho em forma de comida</span>
+          <h2>Tem sempre uma delícia esperando por você</h2>
+          <p>Escolha seus favoritos para adoçar a rotina ou celebrar uma ocasião especial.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="cardapio">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Escolha sua próxima delícia</span>
+          <h2>Um cardápio cheio de carinho</h2>
+          <p>Alguns dos produtos e valores disponíveis. Consulte sabores e disponibilidade ao fazer seu pedido.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product">
+            <img src="assets/brownies.jpg" alt="Brownie recheado e brownie sem recheio">
+            <div class="product-body"><h3>Brownies</h3><p>Recheados de Ninho ou chocolate, ou na versão sem recheio.</p><div class="price">A partir de R$ 6,00 <small>Recheado: R$ 7,00 por pedaço</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/trufas.jpg" alt="Trufas decoradas">
+            <div class="product-body"><h3>Trufas</h3><p>Decoradas ou simples. Sabores: chocolate, Choconinho, Ninho e Ninho com Nutella.</p><div class="price">A partir de R$ 2,00 <small>Decorada: R$ 3,50 | simples: R$ 2,00</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/doces.jpg" alt="Petit brownies decorados">
+            <div class="product-body"><h3>Petit brownie</h3><p>Sabores Ninho, chocolate e creme de Nutella.</p><div class="price">50 unidades: R$ 100,00 <small>100 unidades: R$ 200,00</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/docinhos.jpg" alt="Docinhos decorados e simples">
+            <div class="product-body"><h3>Docinhos</h3><p>Brigadeiro, beijinho, Ninho e casadinho, em versões decoradas ou simples.</p><div class="price">A partir de R$ 60,00 <small>50 simples: R$ 60 | 50 decorados: R$ 75</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/sobremesas.jpg" alt="Pudim e sobremesas no pote">
+            <div class="product-body"><h3>Sobremesas</h3><p>Pudim, delícia de abacaxi, brownie no pote e ouro branco.</p><div class="price">A partir de R$ 4,00 <small>Pudim 100 g: R$ 5 | sobremesa 145 ml: R$ 8</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/bolos.jpg" alt="Bolos fofos e bolos com cobertura">
+            <div class="product-body"><h3>Bolos</h3><p>Bolo fofo, com cobertura de chocolate ou Ninho e bolo mole por encomenda.</p><div class="price">A partir de R$ 10,00 <small>Bolo fofo pequeno: R$ 10</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/salgados-porcoes.jpg" alt="Porções de salgadinhos">
+            <div class="product-body"><h3>Salgados</h3><p>Coxinha, enroladinho, balãozinho de carne moída e misto.</p><div class="price">R$ 2,50 a unidade <small>Pedido mínimo: 4 salgados</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/combos.jpg" alt="Combo de salgados com refrigerante">
+            <div class="product-body"><h3>Combo de salgados</h3><p>Porção com 15 unidades e refrigerante em lata de 350 ml.</p><div class="price">R$ 14,00 <small>Consulte os sabores disponíveis</small></div></div>
+          </article>
+          <article class="product">
+            <img src="assets/kits-festa.jpg" alt="Kits festa com bolo, salgados e docinhos">
+            <div class="product-body"><h3>Kits festa</h3><p>Opções com bolo, salgadinhos, docinhos, plaquinha e vela.</p><div class="price">A partir de R$ 105,00 <small>Kit Família: R$ 207 | Kit Festa: R$ 440</small></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kits">
+      <div class="container">
+        <div class="highlight">
+          <div><span class="eyebrow">Celebre sem preocupação</span><h2>Seu momento especial merece um kit delicioso!</h2><p>Kits com bolo, salgadinhos e docinhos. Nossos  kits festas possuem opções a partir de R$ 105,00. Garanta já o seu! Consulte os detalhes e disponibilidade.</p></div>
+          <a class="btn" href="https://wa.me/5588997095597" target="_blank" rel="noopener">Consultar kits</a>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <section class="contact" id="contato">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">Vamos adoçar seu dia?</span><h2>Faça sua encomenda!</h2><p>Entre em contato para consultar sabores, valores e disponibilidade.</p></div>
+        <div class="contact-card">
+          <h2>Feito com Amor ♡</h2>
+          <p>Será um prazer preparar algo especial para você.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="https://wa.me/5588997095597" target="_blank" rel="noopener">WhatsApp: (88) 9 9709-5597</a>
+            <a class="btn btn-light" href="https://www.instagram.com/feitocomamor53/" target="_blank" rel="noopener">Instagram: @feitocomamor53</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 <strong>Feito com Amor</strong> · Doces momentos preparados com carinho.</footer>
+</body>
+</html>
